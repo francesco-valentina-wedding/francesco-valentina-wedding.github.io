@@ -844,11 +844,11 @@ form { display: grid; gap: 1.1rem; }
 .field-row { display: grid; gap: 1.1rem; }
 
 .field { display: grid; gap: 0.35rem; }
-.field > span { font-size: 0.88rem; font-weight: 500; }
+.field > span, .field > label { font-size: 0.88rem; font-weight: 500; }
 .field em { font-style: normal; font-weight: 400; color: var(--muted); }
 
 /* script.js hides conditional inputs; take their label with them. */
-.field:has(> [hidden]) { display: none; }
+.field:has([hidden]) { display: none; }
 
 .field input, .field select, .field textarea {
   width: 100%;
@@ -882,6 +882,25 @@ form { display: grid; gap: 1.1rem; }
 }
 
 .field textarea { min-height: 6.5rem; resize: vertical; }
+
+/* Counters: big -/+ buttons around the number, easy to tap on a phone. */
+.stepper { display: grid; grid-template-columns: 50px 1fr 50px; gap: 0.5rem; max-width: 260px; }
+.stepper input { text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper button {
+  min-height: 50px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--sea);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.stepper button:hover { border-color: var(--sea-2); }
+.stepper button:active { background: var(--sky); }
 
 form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem; }
 

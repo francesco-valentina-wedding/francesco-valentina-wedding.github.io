@@ -138,7 +138,6 @@ if (form) {
     field.hidden = !show;
     field.disabled = !show;
     if (!show) field.value = '';
-    else if (field.tagName === 'SELECT' && field.selectedIndex < 0) field.selectedIndex = 0;
   };
   const syncFields = () => {
     toggle(count, presenza.value !== 'no');
@@ -146,6 +145,17 @@ if (form) {
     toggle(names, presenza.value !== 'no' && Number(count.value) > 0);
   };
   presenza.addEventListener('change', syncFields);
+  // -/+ buttons: the "input" event keeps the companion-names field in sync.
+  form.querySelectorAll('.stepper').forEach((box) => {
+    const input = box.querySelector('input');
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-step]');
+      if (!b) return;
+      const v = (Number(input.value) || 0) + Number(b.dataset.step);
+      input.value = Math.min(Number(input.max), Math.max(Number(input.min), v));
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
   count.addEventListener('input', syncFields);
   syncFields();
 
