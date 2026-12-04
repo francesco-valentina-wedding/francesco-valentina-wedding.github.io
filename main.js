@@ -48,6 +48,30 @@ if (location.hash) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(true); });
 })();
 
+// Polaroid strip arrows (shown only with a mouse): one photo per click, and
+// each arrow fades out at its end of the strip.
+(function () {
+  const strip = document.querySelector('.polaroids');
+  const nav = document.querySelector('.polaroids-nav');
+  if (!strip || !nav) return;
+  const [prev, next] = nav.querySelectorAll('button');
+  const step = () => {
+    const items = strip.children;
+    return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : strip.clientWidth;
+  };
+  const sync = () => {
+    prev.disabled = strip.scrollLeft <= 2;
+    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+  };
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) strip.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: 'smooth' });
+  });
+  strip.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+
 // The RSVP Apps Script also stores poll votes (see google-apps-script.gs), so
 // every form on the page talks to the same endpoint.
 const SHEET_URL = document.getElementById('rsvp-form')?.action;
