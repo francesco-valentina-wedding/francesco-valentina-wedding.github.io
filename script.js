@@ -127,6 +127,7 @@ const form = document.getElementById('rsvp-form');
 if (form) {
   const presenza = form.elements.presenza;
   const count = form.elements.accompagnatori;
+  const kids = form.elements.bambini;
   const names = form.elements.nomi_accompagnatori;
   const button = form.querySelector('button[type="submit"]');
   const error = document.getElementById('rsvp-error');
@@ -137,9 +138,11 @@ if (form) {
     field.hidden = !show;
     field.disabled = !show;
     if (!show) field.value = '';
+    else if (field.tagName === 'SELECT' && field.selectedIndex < 0) field.selectedIndex = 0;
   };
   const syncFields = () => {
     toggle(count, presenza.value !== 'no');
+    toggle(kids, presenza.value !== 'no');
     toggle(names, presenza.value !== 'no' && Number(count.value) > 0);
   };
   presenza.addEventListener('change', syncFields);

@@ -14,7 +14,7 @@ script.js                countdown, meteo, RSVP, copia IBAN, animazioni
 google-apps-script.gs    copia dello script Google collegato al foglio (vedi sotto)
 matrimonio.ics           evento per iPhone / Outlook (righe CRLF, vedi .gitattributes)
 foto/                    foto del sito; citta-*.jpg e le tappe viaggio-*.jpg vengono da Wikimedia Commons
-foto/og-invito.jpg      anteprima per WhatsApp / Facebook (1200×630); nuovo nome = cache di WhatsApp aggiornata
+foto/og-trani.jpg       anteprima per WhatsApp / Facebook (1200×630); nuovo nome = cache di WhatsApp aggiornata
 ```
 
 Tutti i percorsi sono relativi. Font, mappe, Booking, Google Calendar, Google
@@ -37,9 +37,10 @@ sulla foto va mantenuta; `citta-bari.jpg` e le foto delle tappe `viaggio-*.jpg` 
 Lo script Apps Script (codice in `google-apps-script.gs`) riceve tutto ciò che
 inviano i moduli della pagina e lo scrive nel foglio:
 
-- **RSVP** → scheda `RSVP`. Ogni risposta va anche a Formspree (`FORMSPREE_URL`
+- **RSVP** → scheda `RSVP` (la colonna `Bambini` è in fondo, dopo quelle già esistenti). Ogni risposta va anche a Formspree (`FORMSPREE_URL`
   in `script.js`): il ringraziamento compare se almeno uno dei due conferma.
-- **Scommesse** → scheda `Scommesse` (votante anonimo, domanda, risposta) e
+- **Scommesse** → scheda `Scommesse` (votante anonimo, domanda, risposta; "Entrambi"
+  è ammesso solo per la domanda sul ritardo) e
   riepilogo nella scheda `Risultati`, riscritta a ogni voto contando solo
   l'ultimo voto di ciascun invitato per domanda. Gli invitati vedono solo la
   propria scelta: i risultati non sono leggibili dal sito.

@@ -55,7 +55,7 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 
 /* Even line lengths: no single word left alone on the last line. */
-h1, h2, h3, .lead, .hero-invite, .polaroid figcaption, .polaroid-cap { text-wrap: balance; }
+h1, h2, h3, .lead, .hero-invite, .polaroid-cap { text-wrap: balance; }
 
 p { margin: 0 0 1rem; }
 
@@ -415,7 +415,7 @@ body.menu-open .menu li { opacity: 1; transform: none; }
   position: relative;
   flex: 0 0 74%;
   margin: 0;
-  padding: 12px 12px 0;
+  padding: 12px 12px 46px;
   background: #fff;
   box-shadow: 0 16px 30px -18px rgba(29, 42, 49, 0.45), 0 1px 3px rgba(29, 42, 49, 0.08);
   transform: rotate(var(--r));
@@ -425,6 +425,8 @@ body.menu-open .menu li { opacity: 1; transform: none; }
 .polaroid.p2 { --r: 1.8deg; }
 .polaroid.p3 { --r: -1.2deg; }
 .polaroid.p4 { --r: 2.2deg; }
+.polaroid.p5 { --r: -2deg; }
+.polaroid.p6 { --r: 1.4deg; padding-bottom: 0; }
 .polaroid:hover { transform: rotate(0deg) scale(1.02); }
 
 /* A strip of washi tape holding each photo. */
@@ -441,13 +443,14 @@ body.menu-open .menu li { opacity: 1; transform: none; }
 .polaroid.p2::before { background: rgba(157, 176, 106, 0.45); transform: translateX(-50%) rotate(4deg); }
 .polaroid.p3::before { background: rgba(226, 168, 156, 0.5); }
 .polaroid.p4::before { background: rgba(170, 196, 204, 0.55); transform: translateX(-50%) rotate(-2deg); }
+.polaroid.p5::before { background: rgba(157, 176, 106, 0.45); transform: translateX(-50%) rotate(-4deg); }
+.polaroid.p6::before { background: rgba(226, 209, 178, 0.75); transform: translateX(-50%) rotate(2deg); }
 
 .polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .polaroid.p1 img { object-position: 50% 58%; }
 .polaroid.p2 img { object-position: 50% 78%; }
-.polaroid.p3 img { object-position: 50% 42%; }
+.polaroid.p5 img { object-position: 50% 42%; }
 
-.polaroid figcaption,
 .polaroid-cap {
   display: block;
   padding: 0.7rem 0.3rem 1rem;
@@ -958,15 +961,17 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
 
   .polaroids {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: clamp(1.2rem, 2.4vw, 2.2rem);
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: clamp(1.6rem, 3vw, 2.6rem) clamp(1.6rem, 3.4vw, 3rem);
     margin: 0 auto;
     padding: 1rem 0 0;
     overflow: visible;
-    max-width: 1120px;
+    max-width: 980px;
   }
-  .polaroid.p2, .polaroid.p4 { margin-top: 2.2rem; }
-  .polaroid figcaption, .polaroid-cap { font-size: 1.3rem; }
+  /* the middle column sits a little lower, like photos pinned by hand */
+  .polaroid.p2, .polaroid.p5 { margin-top: 2.2rem; }
+  .polaroid-cap { font-size: 1.3rem; }
   .swipe-hint { display: none; }
   /* wide screens crop a landscape photo into a strip: taller, framed higher
      so the sunset sky stays in */
