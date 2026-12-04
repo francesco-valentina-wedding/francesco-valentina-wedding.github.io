@@ -884,7 +884,8 @@ form { display: grid; gap: 1.1rem; }
 .field textarea { min-height: 6.5rem; resize: vertical; }
 
 /* Counters: big -/+ buttons around the number, easy to tap on a phone. */
-.stepper { display: grid; grid-template-columns: 50px 1fr 50px; gap: 0.5rem; max-width: 260px; }
+.field-count { justify-items: center; text-align: center; }
+.stepper { display: grid; grid-template-columns: 50px 1fr 50px; gap: 0.5rem; width: min(100%, 260px); }
 .stepper input { text-align: center; -moz-appearance: textfield; appearance: textfield; }
 .stepper input::-webkit-inner-spin-button,
 .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
