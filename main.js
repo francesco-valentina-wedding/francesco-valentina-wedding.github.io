@@ -48,27 +48,71 @@ if (location.hash) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(true); });
 })();
 
-// Polaroid strip arrows (shown only with a mouse): one photo per click, and
-// each arrow fades out at its end of the strip.
+// "Pezzi di noi" stories. Each progress bar's CSS animation is the timer: when
+// it ends the next chapter starts. Paused while off screen, while the tab is
+// hidden or while held down; with reduced motion there is no animation, so the
+// guest moves on by tapping.
 (function () {
-  const strip = document.querySelector('.polaroids');
-  const nav = document.querySelector('.polaroids-nav');
-  if (!strip || !nav) return;
-  const [prev, next] = nav.querySelectorAll('button');
-  const step = () => {
-    const items = strip.children;
-    return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : strip.clientWidth;
-  };
-  const sync = () => {
-    prev.disabled = strip.scrollLeft <= 2;
-    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
-  };
-  nav.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (b) strip.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: 'smooth' });
+  const root = document.querySelector('[data-stories]');
+  if (!root) return;
+  const slides = Array.from(root.querySelectorAll('.story'));
+  const bars = Array.from(root.querySelectorAll('.stories-bars span'));
+  const count = root.querySelector('.stories-count');
+  let current = 0;
+  let visible = false;
+  let held = false;
+  let pressedAt = 0;
+  let longPress = false;
+
+  const sync = () => root.classList.toggle('paused', !visible || held || document.hidden);
+
+  function show(n) {
+    current = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      s.classList.toggle('on', k === current);
+      s.inert = k !== current;
+    });
+    bars.forEach((b, k) => {
+      b.classList.toggle('done', k < current);
+      b.classList.remove('on');
+    });
+    void bars[current].offsetWidth; // restart the bar animation
+    bars[current].classList.add('on');
+    root.classList.toggle('at-end', current === slides.length - 1);
+    count.textContent = `${current + 1}/${slides.length}`;
+  }
+
+  // The last chapter stays on screen: no loop back to the start by itself.
+  root.addEventListener('animationend', (e) => {
+    if (e.animationName === 'fill' && current < slides.length - 1) show(current + 1);
   });
-  strip.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
+
+  // A long press pauses; releasing it must not also count as a tap.
+  root.addEventListener('pointerdown', () => { pressedAt = Date.now(); held = true; sync(); });
+  root.addEventListener('pointerup', () => { longPress = Date.now() - pressedAt > 400; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) =>
+    root.addEventListener(ev, () => { held = false; sync(); }));
+  const tap = (step) => () => {
+    if (longPress) { longPress = false; return; }
+    show(current + step);
+  };
+  root.querySelector('.stories-prev').addEventListener('click', tap(-1));
+  root.querySelector('.stories-next').addEventListener('click', tap(1));
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      sync();
+    }, { threshold: 0.5 }).observe(root);
+  } else {
+    visible = true;
+  }
+  show(0);
   sync();
 })();
 
