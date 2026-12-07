@@ -484,7 +484,7 @@ body.menu-open .menu li { opacity: 1; transform: none; }
 .sticker-poll {
   position: absolute;
   z-index: 2;
-  top: 9.5rem;
+  top: 50%;
   left: 50%;
   width: min(78%, 270px);
   padding: 0.9rem 0.9rem 1rem;
