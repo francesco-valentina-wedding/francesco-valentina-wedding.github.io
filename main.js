@@ -92,12 +92,71 @@ if (location.hash) {
   root.addEventListener('pointerup', () => { longPress = Date.now() - pressedAt > 400; });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) =>
     root.addEventListener(ev, () => { held = false; sync(); }));
-  const tap = (step) => () => {
+
+  function hearts(x, y) {
+    for (let k = 0; k < 6; k++) {
+      const h = document.createElement('span');
+      h.className = 'story-heart';
+      h.style.left = `${x + (Math.random() - 0.5) * 40}px`;
+      h.style.top = `${y + (Math.random() - 0.5) * 30}px`;
+      h.style.setProperty('--hx', `${(Math.random() - 0.5) * 90}px`);
+      h.style.setProperty('--hr', `${(Math.random() - 0.5) * 40}deg`);
+      h.style.animationDelay = `${k * 0.07}s`;
+      h.addEventListener('animationend', () => h.remove());
+      root.appendChild(h);
+    }
+  }
+
+  // Pointer taps: left third goes back, the rest goes forward. A second tap
+  // within 280 ms turns the pair into a double tap (hearts, no page turn).
+  let pendingTap = 0;
+  root.addEventListener('click', (e) => {
+    if (e.detail === 0 || e.target.closest('a, button:not(.stories-prev):not(.stories-next)')) return;
     if (longPress) { longPress = false; return; }
-    show(current + step);
-  };
-  root.querySelector('.stories-prev').addEventListener('click', tap(-1));
-  root.querySelector('.stories-next').addEventListener('click', tap(1));
+    const box = root.getBoundingClientRect();
+    if (pendingTap) {
+      clearTimeout(pendingTap);
+      pendingTap = 0;
+      hearts(e.clientX - box.left, e.clientY - box.top);
+      return;
+    }
+    const step = e.clientX - box.left < box.width * 0.35 ? -1 : 1;
+    pendingTap = setTimeout(() => { pendingTap = 0; show(current + step); }, 280);
+  });
+  // Keyboard (Enter/Space on the hidden buttons): no double-tap wait.
+  root.querySelector('.stories-prev').addEventListener('click', (e) => { if (e.detail === 0) show(current - 1); });
+  root.querySelector('.stories-next').addEventListener('click', (e) => { if (e.detail === 0) show(current + 1); });
+
+  // Poll sticker: votes through the matching Scommesse button, so the vote is
+  // stored and sent exactly like the ones cast down there.
+  root.querySelectorAll('[data-poll-sticker]').forEach((box) => {
+    const q = box.dataset.pollSticker;
+    const mirror = () => {
+      let voted = false;
+      box.querySelectorAll('[data-vote]').forEach((b) => {
+        const twin = document.querySelector(`.poll [data-poll="${q}"] [data-vote="${b.dataset.vote}"]`);
+        const on = twin?.getAttribute('aria-pressed') === 'true';
+        b.setAttribute('aria-pressed', String(on));
+        voted = voted || on;
+      });
+      box.querySelector('.sticker-poll-more').hidden = !voted;
+    };
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-vote]');
+      if (!b) return;
+      document.querySelector(`.poll [data-poll="${q}"] [data-vote="${b.dataset.vote}"]`)?.click();
+      mirror();
+    });
+    mirror();
+  });
+
+  // Countdown sticker on the last chapter (WEDDING_DATE comes from script.js).
+  const days = root.querySelector('[data-days]');
+  if (days && typeof WEDDING_DATE !== 'undefined') {
+    const d = Math.ceil((WEDDING_DATE - new Date()) / 86400000);
+    days.textContent = d > 0 ? d : 'oggi!';
+    if (d <= 0) days.nextElementSibling.textContent = 'ci siamo';
+  }
   root.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') show(current + 1);
     if (e.key === 'ArrowLeft') show(current - 1);

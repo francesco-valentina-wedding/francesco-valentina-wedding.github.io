@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,300..600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet">
 <!-- Only the "&" glyph, from Cormorant Garamond italic: a calligraphic ampersand. -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&text=%26&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -52,6 +52,7 @@
     <li><a href="#meteo">Meteo</a></li>
     <li><a href="#dress-code">Dress code</a></li>
     <li><a href="#faq">Domande</a></li>
+    <li><a href="#nozze">Viaggio di nozze</a></li>
     <li><a href="#regalo">Un pensiero</a></li>
     <li><a href="#contatti">Contatti</a></li>
     <li><a href="#rsvp">Conferma</a></li>
@@ -86,17 +87,18 @@
   <!-- ============ NOI DUE ============ -->
   <section id="noi" class="sec sec-sand fade-in">
     <header class="sec-head">
+      <p class="kicker">c&rsquo;era una volta&hellip;</p>
       <h2>Pezzi di noi</h2>
-      <p class="lead">Ci&ograve; che siamo, un pezzo alla volta.</p>
+      <p class="lead">Sei capitoli, un pezzo alla volta: l&rsquo;ultimo lo scriviamo insieme a voi.</p>
     </header>
 
-    <!-- Instagram-style stories: main.js advances them when each progress bar
-         finishes (the bar's CSS animation is the timer), pauses them off screen
-         or while held, and handles the tap zones. -->
+    <!-- Stories: main.js advances them when each progress bar finishes (the
+         bar's CSS animation is the timer), pauses them off screen or while held,
+         and turns taps into prev/next (double tap: hearts). The prev/next
+         buttons are for the keyboard only. -->
     <div class="stories" data-stories role="group" aria-roledescription="storie" aria-label="La nostra storia in 6 capitoli">
       <div class="stories-bars" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
       <div class="stories-head" aria-hidden="true">
-        <span class="stories-avatar">V&amp;F</span>
         <b>valentina &amp; francesco</b>
         <span class="stories-count">1/6</span>
       </div>
@@ -116,7 +118,7 @@
           <div class="story-text">
             <p class="story-chap">Capitolo 2</p>
             <h3>Stretti stretti</h3>
-            <p>Fuori l&rsquo;autunno, dentro l&rsquo;abbraccio: da qui in poi, sempre pi&ugrave; vicini.</p>
+            <p>Da qui in poi, sempre pi&ugrave; vicini.</p>
           </div>
         </li>
         <li class="story">
@@ -140,10 +142,15 @@
         <li class="story">
           <img src="foto/noi-matrimonio-amici.jpg" alt="Valentina e Francesco eleganti davanti a una chiesa addobbata di fiori bianchi" loading="lazy">
           <span class="sticker" aria-hidden="true">&#128141; prossimamente&hellip;</span>
+          <div class="sticker-poll" data-poll-sticker="commozione">
+            <p>Chi si commuover&agrave; per primo all&rsquo;altare?</p>
+            <div class="sticker-poll-opts"><button type="button" data-vote="Valentina">Vale</button><button type="button" data-vote="Francesco">Fra</button></div>
+            <a class="sticker-poll-more" href="#scommesse" hidden>Segnato! Altre scommesse &rarr;</a>
+          </div>
           <div class="story-text">
             <p class="story-chap">Capitolo 5</p>
             <h3>Prove generali</h3>
-            <p>Eleganti al matrimonio degli amici, a prendere appunti. Spoiler: il prossimo &egrave; il nostro.</p>
+            <p>Prendendo appunti&hellip; il prossimo &egrave; il nostro.</p>
           </div>
         </li>
         <li class="story story-end">
@@ -152,7 +159,11 @@
             <p class="story-chap">Capitolo 6</p>
             <h3>Con voi</h3>
             <p>La pagina pi&ugrave; bella &egrave; ancora bianca: la scriviamo insieme il 22 maggio.</p>
-            <a class="pill pill-solid pill-sm story-cta" href="#galleria">Caricate le vostre foto</a>
+            <div class="sticker-count">
+              <span>il grande giorno</span>
+              <b data-days>&nbsp;</b>
+              <small>giorni al 22 maggio 2027</small>
+            </div>
           </div>
         </li>
       </ol>
@@ -435,7 +446,7 @@
   </section>
 
   <!-- ============ VIAGGIO DI NOZZE ============ -->
-  <section id="regalo" class="sec sec-sky fade-in">
+  <section id="nozze" class="sec sec-sky fade-in">
     <header class="sec-head">
       <p class="kicker">e dopo il s&igrave;&hellip;</p>
       <h2>Partiremo per il viaggio dei nostri sogni</h2>
@@ -552,8 +563,16 @@
     </div>
     </div>
 
+  </section>
+
+  <!-- ============ REGALO ============ -->
+  <section id="regalo" class="sec sec-sand fade-in">
     <div class="card iban-card">
-      <p class="iban-intro">Sar&agrave; un onore festeggiare insieme a voi. Per chi desidera farci un regalo, abbiamo pensato al nostro viaggio di nozze.</p>
+      <header class="sec-head">
+        <p class="kicker">un pensiero</p>
+        <h2>Il regalo pi&ugrave; bello</h2>
+      </header>
+      <p class="iban-intro">Sar&agrave; un onore festeggiare insieme a voi: la vostra presenza &egrave; gi&agrave; il dono pi&ugrave; grande. Se desiderate comunque farci un pensiero, ecco i nostri riferimenti.</p>
       <div class="iban-box">
         <p class="iban-label">Intestato a Valentina Apruzzese e Francesco Nasca</p>
         <p class="iban">IT71 G030 6905 2451 0000 0014 330</p>
@@ -676,7 +695,7 @@
   <p class="footer-date">22 &middot; 05 &middot; 2027</p>
 </footer>
 
-<script src="script.js?v=19"></script>
-<script src="main.js?v=19"></script>
+<script src="script.js?v=20"></script>
+<script src="main.js?v=20"></script>
 </body>
 </html>
