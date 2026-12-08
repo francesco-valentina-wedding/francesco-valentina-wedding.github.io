@@ -1,5 +1,5 @@
 /* Wedding invite: Mediterranean palette (limestone white, Adriatic blue, olive,
-   lemon), photo stories, olive-sprig dividers.
+   lemon), polaroid photos, olive-sprig dividers.
    Mobile-first: base rules are the phone layout, media queries widen it. */
 
 :root {
@@ -55,7 +55,7 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 
 /* Even line lengths: no single word left alone on the last line. */
-h1, h2, h3, .lead, .hero-invite { text-wrap: balance; }
+h1, h2, h3, .lead, .hero-invite, .polaroid-cap { text-wrap: balance; }
 
 p { margin: 0 0 1rem; }
 
@@ -397,185 +397,104 @@ body.menu-open .menu li { opacity: 1; transform: none; }
 
 /* ---------- NOI DUE ---------- */
 
-/* Stories, like on a phone: one chapter at a time, full bleed, with progress
-   bars on top. Tap zones (.stories-prev/.stories-next) sit over the photo. */
-.stories {
-  --dur: 5.5s;
-  position: relative;
-  width: min(100%, 380px);
-  aspect-ratio: 9 / 15;
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 26px;
-  background: var(--ink);
-  color: #fff;
-  box-shadow: 0 30px 60px -28px rgba(29, 42, 49, 0.65);
-  isolation: isolate;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
+/* A swipeable strip, in chronological order. Phones: it bleeds to the screen
+   edges. Wide screens: arrow buttons scroll it too. */
+.polaroids {
+  display: flex;
+  gap: 1.2rem;
+  margin: 0 -1.25rem;
+  padding: 0.8rem 1.25rem 1.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  max-width: none;
 }
-.stories-list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-.story { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; }
-.story.on { opacity: 1; z-index: 1; }
-.story img { width: 100%; height: 100%; object-fit: cover; }
-.story::after {
+.polaroids::-webkit-scrollbar { display: none; }
+
+.polaroid {
+  --r: -2.5deg;
+  position: relative;
+  flex: 0 0 62%;
+  margin: 0;
+  padding: 10px 10px 38px;
+  background: #fff;
+  box-shadow: 0 16px 30px -18px rgba(29, 42, 49, 0.45), 0 1px 3px rgba(29, 42, 49, 0.08);
+  transform: rotate(var(--r));
+  scroll-snap-align: center;
+  transition: transform 0.35s ease;
+}
+.polaroid.p2 { --r: 1.8deg; }
+.polaroid.p3 { --r: -1.2deg; }
+.polaroid.p4 { --r: 2.2deg; }
+.polaroid.p5 { --r: -2deg; }
+.polaroid.p6 { --r: 1.4deg; padding-bottom: 0; }
+.polaroid:hover { transform: rotate(0deg) scale(1.02); }
+
+/* A strip of washi tape holding each photo. */
+.polaroid::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(16, 24, 30, 0.45), transparent 24%, transparent 50%, rgba(16, 24, 30, 0.85));
-  pointer-events: none;
+  top: -11px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  background: rgba(226, 209, 178, 0.75);
+  transform: translateX(-50%) rotate(-3deg);
 }
-.story.on img { animation: kenburns 7s ease-out both; }
-@keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+.polaroid.p2::before { background: rgba(157, 176, 106, 0.45); transform: translateX(-50%) rotate(4deg); }
+.polaroid.p3::before { background: rgba(226, 168, 156, 0.5); }
+.polaroid.p4::before { background: rgba(170, 196, 204, 0.55); transform: translateX(-50%) rotate(-2deg); }
+.polaroid.p5::before { background: rgba(157, 176, 106, 0.45); transform: translateX(-50%) rotate(-4deg); }
+.polaroid.p6::before { background: rgba(226, 209, 178, 0.75); transform: translateX(-50%) rotate(2deg); }
 
-.story-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.4rem 1.4rem 1.7rem; }
-.story.on .story-text { animation: rise 0.6s 0.15s both; }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-.story-chap { margin: 0; font-family: var(--hand); font-size: 1.45rem; line-height: 1; color: var(--lemon); }
-.story h3 { margin: 0.15rem 0 0.45rem; font-size: 1.9rem; color: inherit; }
-.story-text p:last-of-type { margin: 0; font-size: 1rem; line-height: 1.45; color: rgba(255, 255, 255, 0.92); }
+.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroid.p1 img { object-position: 50% 58%; }
+.polaroid.p2 img { object-position: 50% 78%; }
+.polaroid.p5 img { object-position: 50% 42%; }
 
-.sticker {
-  --rot: 6deg;
-  position: absolute;
-  z-index: 1;
-  top: 4.6rem;
-  right: 1rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--ink);
+.polaroid-cap {
+  display: block;
+  padding: 0.7rem 0.3rem 1rem;
   font-family: var(--hand);
   font-size: 1.4rem;
-  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.55);
-  transform: rotate(var(--rot));
-}
-.story:nth-child(even) .sticker { --rot: -5deg; right: auto; left: 1rem; background: var(--lemon); }
-.story.on .sticker { animation: pop 0.55s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-@keyframes pop { from { opacity: 0; transform: rotate(var(--rot)) scale(0.3); } }
-
-.story-end { background: linear-gradient(165deg, var(--sky) 0%, var(--bg) 70%); color: var(--ink); }
-.story-end::after { display: none; }
-.story-end .story-text { top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.story-end .story-chap { color: var(--terra); }
-.story-end .story-text p:last-of-type { color: var(--muted); }
-.story-cam { display: grid; place-items: center; width: 84px; height: 84px; margin-bottom: 1rem; border: 2px dashed #b9cfd5; border-radius: 50%; color: var(--sea-2); }
-.story-cam svg { width: 40px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
-/* Countdown sticker, like the Instagram one. */
-.sticker-count {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 190px;
-  margin-top: 1.4rem;
-  padding: 0.9rem 1.4rem 1rem;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--coral), var(--terra));
-  color: #fff;
-  box-shadow: 0 16px 30px -16px rgba(181, 83, 47, 0.7);
-  transform: rotate(-3deg);
-}
-.sticker-count span { font-family: var(--hand); font-size: 1.35rem; line-height: 1; }
-.sticker-count b { font-family: var(--serif); font-size: 3rem; font-weight: 500; line-height: 1; }
-.sticker-count small { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
-.story.on .sticker-count { animation: pop 0.55s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; --rot: -3deg; }
-
-/* Poll sticker: the vote goes to the same question of the Scommesse section. */
-.sticker-poll {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  width: min(78%, 270px);
-  padding: 0.9rem 0.9rem 1rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--ink);
+  line-height: 1.15;
   text-align: center;
-  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.55);
-  transform: translateX(-50%) rotate(-2deg);
 }
-.story.on .sticker-poll { animation: pollin 0.55s 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-@keyframes pollin { from { opacity: 0; transform: translateX(-50%) rotate(-2deg) scale(0.4); } }
-.sticker-poll p { margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
-.sticker-poll-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.sticker-poll-opts button {
-  min-height: 42px;
-  border: 0;
-  border-radius: 999px;
+
+.polaroid-empty { color: var(--ink); text-decoration: none; }
+.polaroid-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  border: 2px dashed #cfd8da;
   background: var(--sky);
+  color: var(--sea-2);
+}
+.polaroid-slot svg { width: 30%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.polaroid-empty:hover .polaroid-slot { background: #d9e9ed; }
+
+.swipe-hint { margin: -0.4rem 0 0; text-align: center; font-size: 1.4rem; color: var(--muted); }
+
+.polaroids-nav { display: none; justify-content: center; gap: 0.8rem; margin-top: 0.4rem; }
+.polaroids-nav button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
   color: var(--sea);
-  font: 600 0.95rem var(--sans);
   cursor: pointer;
+  transition: border-color 0.2s, opacity 0.2s;
 }
-.sticker-poll-opts button[aria-pressed="true"] { background: var(--lemon); color: var(--ink); }
-.sticker-poll-more { display: block; margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--sea); }
-
-/* Double tap: hearts float up from the finger. */
-.story-heart {
-  position: absolute;
-  z-index: 4;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e07a5f' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
-  animation: heart 1.1s ease-out forwards;
-}
-@keyframes heart {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(var(--hr)); }
-  20% { opacity: 1; transform: translate(0, -10px) scale(1.15) rotate(var(--hr)); }
-  100% { opacity: 0; transform: translate(var(--hx), -130px) scale(0.8) rotate(var(--hr)); }
-}
-
-.stories-bars { position: absolute; z-index: 3; top: 0.75rem; left: 0.75rem; right: 0.75rem; display: flex; gap: 4px; }
-.stories-bars span { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, 0.4); }
-.stories-bars i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
-.stories-bars .done i { transform: none; }
-.stories-bars .on i { animation: fill var(--dur) linear forwards; }
-@keyframes fill { to { transform: none; } }
-.stories.paused .stories-bars .on i,
-.stories.paused .story.on img { animation-play-state: paused; }
-/* the last chapter is light: darker bars */
-.stories.at-end .stories-bars span { background: rgba(29, 42, 49, 0.18); }
-.stories.at-end .stories-bars i { background: var(--sea); }
-
-.stories-head { position: absolute; z-index: 3; top: 1.4rem; left: 0.9rem; right: 0.9rem; display: flex; align-items: center; gap: 0.55rem; font-size: 0.85rem; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); pointer-events: none; }
-.stories-head b { font-weight: 600; }
-.stories-count { margin-left: auto; opacity: 0.85; }
-.stories.at-end .stories-head { color: var(--ink); text-shadow: none; }
-
-/* Taps are read from the position on .stories (main.js), so stickers and
-   links stay clickable; these buttons only serve the keyboard. */
-.stories { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.stories-prev, .stories-next { position: absolute; z-index: 2; top: 0; bottom: 0; padding: 0; border: 0; background: transparent; pointer-events: none; }
-.stories-prev { left: 0; width: 35%; }
-.stories-next { right: 0; width: 65%; }
-.stories-prev:focus-visible, .stories-next:focus-visible { outline: 3px solid var(--lemon); outline-offset: -6px; border-radius: 26px; }
-
-.stories-hint { margin: 1rem 0 0; text-align: center; font-size: 1.3rem; color: var(--muted); }
-.hint-mouse { display: none; }
+.polaroids-nav button:hover { border-color: var(--sea-2); }
+.polaroids-nav button:disabled { opacity: 0.35; cursor: default; }
+.polaroids-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Mouse users can't swipe: show the arrows instead of the hint. */
 @media (hover: hover) and (pointer: fine) {
-  .hint-touch { display: none; }
-  .hint-mouse { display: inline; }
-  /* with a mouse, show where to click */
-  .stories-prev::after, .stories-next::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 40px;
-    height: 40px;
-    margin-top: -20px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85) center / 18px no-repeat;
-    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .stories-prev::after { left: 10px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f5f7a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
-  .stories-next::after { right: 10px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f5f7a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); }
-  .stories:hover .stories-prev::after, .stories:hover .stories-next::after { opacity: 1; }
-  .stories-prev::after, .stories-next::after { pointer-events: none; }
+  .js .polaroids-nav { display: flex; }
+  .js .swipe-hint { display: none; }
 }
 
 .poll { max-width: 780px; }
@@ -1058,6 +977,7 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
 
 @media (min-width: 560px) {
   .field-row { grid-template-columns: 1fr 1fr; }
+  .polaroid { flex-basis: 40%; }
 }
 
 @media (min-width: 760px) {
@@ -1083,6 +1003,17 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
   .stop-name { font-size: 1.15rem; }
   .stop-note { font-size: 1.25rem; }
 
+  .polaroids {
+    gap: 1.8rem;
+    margin: 0 auto;
+    padding: 1.2rem 0.6rem 1.8rem;
+    max-width: 1120px;
+    justify-content: safe center;
+    scroll-padding-inline: 0.6rem;
+  }
+  .polaroid { flex-basis: 190px; scroll-snap-align: start; }
+  .polaroid:nth-child(even) { margin-top: 2rem; }
+  .polaroid-cap { font-size: 1.15rem; }
   /* wide screens crop a landscape photo into a strip: taller, framed higher
      so the sunset sky stays in */
   .hero-photo { height: clamp(460px, 80vh, 800px); }
@@ -1102,5 +1033,4 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
     transition-delay: 0s !important;
   }
   .js .fade-in > * { opacity: 1; transform: none; }
-  .stories-bars .on i { transform: none; }
 }
