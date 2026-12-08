@@ -529,6 +529,7 @@ body.menu-open .menu li { opacity: 1; transform: none; }
   -webkit-tap-highlight-color: transparent;
 }
 .poll-opts button:hover { border-color: var(--sea-2); }
+.poll-opts button:disabled { cursor: default; opacity: 0.55; }
 .poll-opts button[aria-pressed="true"] { background: var(--lemon); border-color: var(--lemon); font-weight: 600; }
 
 .poll-result { min-height: 1.6em; margin: 0.6rem 0 0; font-size: 1.5rem; color: var(--sea); }

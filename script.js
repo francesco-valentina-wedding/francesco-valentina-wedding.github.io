@@ -2,6 +2,8 @@
 // del visitatore e il countdown sarebbe sfasato per chi si collega dall'estero.
 // 22 maggio 2027 cade in ora legale italiana (CEST, UTC+2).
 const WEDDING_DATE = new Date('2027-05-22T11:00:00+02:00');
+// From the day after, the page stops asking for answers: RSVP and poll close.
+const AFTER_WEDDING = new Date() >= new Date('2027-05-23T00:00:00+02:00');
 
 function renderCountdown() {
   const el = document.getElementById('countdown');
@@ -9,7 +11,9 @@ function renderCountdown() {
 
   const diff = WEDDING_DATE - new Date();
   if (diff <= 0) {
-    el.innerHTML = '<p>È il grande giorno!</p>';
+    el.innerHTML = AFTER_WEDDING
+      ? '<p>Ci siamo sposati! Grazie per averlo reso speciale.</p>'
+      : '<p>È il grande giorno!</p>';
     return;
   }
 
@@ -124,7 +128,11 @@ const FORMSPREE_URL = 'https://formspree.io/f/mwlpqepb';
 // l'IntersectionObserver più in basso non viene mai registrato, lasciando tutte
 // le sezioni .fade-in a opacity 0.
 const form = document.getElementById('rsvp-form');
-if (form) {
+if (form && AFTER_WEDDING) {
+  form.hidden = true;
+  document.getElementById('rsvp-closed').hidden = false;
+  document.querySelector('.topbar-rsvp')?.setAttribute('hidden', '');
+} else if (form) {
   const presenza = form.elements.presenza;
   const count = form.elements.accompagnatori;
   const kids = form.elements.bambini;

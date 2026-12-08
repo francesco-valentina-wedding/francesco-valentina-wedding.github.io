@@ -6,6 +6,11 @@
 <title>Valentina &amp; Francesco — 22 maggio 2027</title>
 <meta name="description" content="Vi invitiamo al nostro matrimonio, il 22 maggio 2027 in Puglia. Programma, viaggio, alloggio e conferma di partecipazione.">
 <meta name="theme-color" content="#fbf8f2">
+<!-- Private invite: keep it out of search results (link previews still work). -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
@@ -19,12 +24,10 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <script>document.documentElement.className = 'js';</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,300..600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet">
-<!-- Only the "&" glyph, from Cormorant Garamond italic: a calligraphic ampersand. -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&text=%26&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<!-- Fonts are self-hosted (fonts/fonts.css); the "&" glyph alone comes from Cormorant Garamond italic. -->
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=24">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
@@ -44,18 +47,18 @@
   <p class="menu-hand">dove volete andare?</p>
   <ul>
     <li><a href="#benvenuto">L&rsquo;invito</a></li>
-    <li><a href="#noi">Noi due</a></li>
+    <li><a href="#noi">Pezzi di noi</a></li>
     <li><a href="#scommesse">Scommesse</a></li>
     <li><a href="#programma">Programma</a></li>
-    <li><a href="#viaggio">Viaggio</a></li>
+    <li><a href="#viaggio">Come arrivare</a></li>
     <li><a href="#alloggio">Dove dormire</a></li>
     <li><a href="#meteo">Meteo</a></li>
     <li><a href="#dress-code">Dress code</a></li>
     <li><a href="#faq">Domande</a></li>
+    <li><a href="#rsvp">Conferma</a></li>
     <li><a href="#nozze">Viaggio di nozze</a></li>
     <li><a href="#regalo">Un pensiero</a></li>
     <li><a href="#contatti">Contatti</a></li>
-    <li><a href="#rsvp">Conferma</a></li>
     <li><a href="#galleria">Galleria</a></li>
   </ul>
 </nav>
@@ -395,6 +398,73 @@
     </div>
   </section>
 
+  <!-- ============ RSVP ============ -->
+  <section id="rsvp" class="sec sec-sea fade-in">
+    <div class="rsvp-card card">
+      <header class="sec-head">
+        <p class="kicker">ci sarete?</p>
+        <h2>Conferma la presenza</h2>
+        <p class="lead">Rispondete entro il <strong>15 aprile 2027</strong>. Anche se non potete esserci: ci aiuta con i tavoli.</p>
+      </header>
+
+      <form id="rsvp-form" action="https://script.google.com/macros/s/AKfycbz3F7D0TAbBewv7JZP9ffJcxLzHXjQXHX-nFhmsTva17-h08mbXgD7DwxrgwzSubdXy/exec" method="POST">
+        <div class="field-row">
+          <label class="field"><span>Nome</span><input type="text" name="nome" autocomplete="given-name" required></label>
+          <label class="field"><span>Cognome</span><input type="text" name="cognome" autocomplete="family-name" required></label>
+        </div>
+        <label class="field"><span>Email <em>(facoltativa)</em></span><input type="email" name="email" autocomplete="email"></label>
+
+        <label class="field"><span>Ci sarete?</span>
+          <select name="presenza" required>
+            <option value="">Scegliete&hellip;</option>
+            <option value="si">S&igrave;, non me lo perdo!</option>
+            <option value="no">No, purtroppo non posso</option>
+          </select>
+        </label>
+        <div class="field field-count">
+          <label for="f-accompagnatori">Quanti accompagnatori? <em>(adulti)</em></label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Uno in meno" tabindex="-1">&minus;</button>
+            <input id="f-accompagnatori" type="number" name="accompagnatori" min="0" max="20" inputmode="numeric" placeholder="0">
+            <button type="button" data-step="1" aria-label="Uno in pi&ugrave;" tabindex="-1">+</button>
+          </div>
+        </div>
+        <label class="field"><span>Nomi e cognomi degli accompagnatori</span><input type="text" name="nomi_accompagnatori" hidden disabled></label>
+        <div class="field field-count">
+          <label for="f-bambini">Quanti bambini?</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Uno in meno" tabindex="-1">&minus;</button>
+            <input id="f-bambini" type="number" name="bambini" min="0" max="20" inputmode="numeric" placeholder="0">
+            <button type="button" data-step="1" aria-label="Uno in pi&ugrave;" tabindex="-1">+</button>
+          </div>
+        </div>
+        <label class="field"><span>Intolleranze, allergie o note</span><textarea name="note" placeholder="Le passiamo alla sala per il menu"></textarea></label>
+
+        <!-- Honeypot: invisible to people, bots fill it. Formspree drops _gotcha submissions natively. -->
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="pill pill-solid">Invia la risposta</button>
+        <div id="rsvp-error" class="form-alert" role="alert" hidden>
+          <span class="status-ico status-ko" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M26 15v14"/><path d="M26 36.5v.5"/></svg></span>
+          <div>
+            <p class="alert-title">Ops!</p>
+            <p>La risposta non &egrave; partita: probabilmente un problema momentaneo di connessione. Quello che avete scritto &egrave; ancora qui, riprovate tra qualche istante.</p>
+          </div>
+        </div>
+      </form>
+
+      <div id="rsvp-thanks" class="thanks" role="status" hidden>
+        <span class="status-ico status-ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15.5 27.5l7 7 14-15"/></svg></span>
+        <p class="hand">Grazie!</p>
+        <p>Abbiamo ricevuto la vostra risposta. Se cambia qualcosa, scriveteci pure.</p>
+      </div>
+      <!-- Shown by script.js from the day after the wedding. -->
+      <div id="rsvp-closed" class="thanks" hidden>
+        <p class="hand">Grazie!</p>
+        <p>Le conferme sono chiuse: grazie a tutti per aver festeggiato con noi.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ VIAGGIO DI NOZZE ============ -->
   <section id="nozze" class="sec sec-sky fade-in">
     <header class="sec-head">
@@ -558,70 +628,8 @@
     </div>
   </section>
 
-  <!-- ============ RSVP ============ -->
-  <section id="rsvp" class="sec sec-sea fade-in">
-    <div class="rsvp-card card">
-      <header class="sec-head">
-        <p class="kicker">ci sarete?</p>
-        <h2>Conferma la presenza</h2>
-        <p class="lead">Rispondete entro il <strong>15 aprile 2027</strong>. Anche se non potete esserci: ci aiuta con i tavoli.</p>
-      </header>
-
-      <form id="rsvp-form" action="https://script.google.com/macros/s/AKfycbz3F7D0TAbBewv7JZP9ffJcxLzHXjQXHX-nFhmsTva17-h08mbXgD7DwxrgwzSubdXy/exec" method="POST">
-        <div class="field-row">
-          <label class="field"><span>Nome</span><input type="text" name="nome" autocomplete="given-name" required></label>
-          <label class="field"><span>Cognome</span><input type="text" name="cognome" autocomplete="family-name" required></label>
-        </div>
-        <label class="field"><span>Email <em>(facoltativa, per eventuali promemoria)</em></span><input type="email" name="email" autocomplete="email"></label>
-
-        <label class="field"><span>Ci sarete?</span>
-          <select name="presenza" required>
-            <option value="">Scegliete&hellip;</option>
-            <option value="si">S&igrave;, non me lo perdo!</option>
-            <option value="no">No, purtroppo non posso</option>
-          </select>
-        </label>
-        <div class="field field-count">
-          <label for="f-accompagnatori">Quanti accompagnatori? <em>(adulti)</em></label>
-          <div class="stepper">
-            <button type="button" data-step="-1" aria-label="Uno in meno" tabindex="-1">&minus;</button>
-            <input id="f-accompagnatori" type="number" name="accompagnatori" min="0" max="20" inputmode="numeric" placeholder="0">
-            <button type="button" data-step="1" aria-label="Uno in pi&ugrave;" tabindex="-1">+</button>
-          </div>
-        </div>
-        <label class="field"><span>Nomi e cognomi degli accompagnatori</span><input type="text" name="nomi_accompagnatori" hidden disabled></label>
-        <div class="field field-count">
-          <label for="f-bambini">Quanti bambini?</label>
-          <div class="stepper">
-            <button type="button" data-step="-1" aria-label="Uno in meno" tabindex="-1">&minus;</button>
-            <input id="f-bambini" type="number" name="bambini" min="0" max="20" inputmode="numeric" placeholder="0">
-            <button type="button" data-step="1" aria-label="Uno in pi&ugrave;" tabindex="-1">+</button>
-          </div>
-        </div>
-        <label class="field"><span>Intolleranze, allergie o note</span><textarea name="note" placeholder="Le passiamo alla sala per il menu"></textarea></label>
-
-        <!-- Honeypot: invisible to people, bots fill it. Formspree drops _gotcha submissions natively. -->
-        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="pill pill-solid">Invia la risposta</button>
-        <div id="rsvp-error" class="form-alert" role="alert" hidden>
-          <span class="status-ico status-ko" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M26 15v14"/><path d="M26 36.5v.5"/></svg></span>
-          <div>
-            <p class="alert-title">Ops!</p>
-            <p>La risposta non &egrave; partita: probabilmente un problema momentaneo di connessione. Quello che avete scritto &egrave; ancora qui, riprovate tra qualche istante.</p>
-          </div>
-        </div>
-      </form>
-
-      <div id="rsvp-thanks" class="thanks" role="status" hidden>
-        <span class="status-ico status-ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15.5 27.5l7 7 14-15"/></svg></span>
-        <p class="hand">Grazie!</p>
-        <p>Abbiamo ricevuto la vostra risposta. Se cambia qualcosa, scriveteci pure.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ GALLERIA ============ -->
-  <section id="galleria" class="sec fade-in">
+  <section id="galleria" class="sec sec-sand fade-in">
     <header class="sec-head">
       <p class="kicker">il giorno stesso</p>
       <h2>Scatta, carica, sorprendici!</h2>
@@ -630,7 +638,7 @@
     <div class="gallery-cta">
       <a class="pill pill-solid" href="https://photos.app.goo.gl/HPv4gT6zsGaarD4u7" target="_blank" rel="noopener">Carica le tue foto</a>
       <figure class="qr">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&amp;margin=0&amp;color=1f5f7a&amp;bgcolor=fbf8f2&amp;data=https://photos.app.goo.gl/HPv4gT6zsGaarD4u7" alt="QR code dell'album foto condiviso" width="140" height="140" loading="lazy">
+        <img src="foto/qr-album.svg" alt="QR code dell'album foto condiviso" width="140" height="140" loading="lazy">
         <figcaption>Inquadratelo con il telefono</figcaption>
       </figure>
     </div>
@@ -645,7 +653,7 @@
   <p class="footer-date">22 &middot; 05 &middot; 2027</p>
 </footer>
 
-<script src="script.js?v=23"></script>
-<script src="main.js?v=23"></script>
+<script src="script.js?v=24"></script>
+<script src="main.js?v=24"></script>
 </body>
 </html>

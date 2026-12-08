@@ -135,6 +135,10 @@ function storageSet(key, value) {
   });
 
   paint();
+  if (typeof AFTER_WEDDING !== 'undefined' && AFTER_WEDDING) {
+    poll.querySelectorAll('[data-vote]').forEach((b) => { b.disabled = true; });
+    result.textContent = 'Scommesse chiuse: i verdetti li sveliamo noi!';
+  }
 })();
 
 // Honeymoon map: the SVG timelines (car, then plane) are held at the start and

@@ -14,11 +14,21 @@ script.js                countdown, meteo, RSVP, copia IBAN, animazioni
 google-apps-script.gs    copia dello script Google collegato al foglio (vedi sotto)
 matrimonio.ics           evento per iPhone / Outlook (righe CRLF, vedi .gitattributes)
 foto/                    foto del sito; citta-*.jpg e le tappe viaggio-*.jpg vengono da Wikimedia Commons
-foto/og-trani.jpg       anteprima per WhatsApp / Facebook (1200×630); nuovo nome = cache di WhatsApp aggiornata
+foto/og-trani.jpg        anteprima per WhatsApp / Facebook (1200×630); nuovo nome = cache di WhatsApp aggiornata
+foto/qr-album.svg        QR fisso dell'album Google Foto (se cambia il link, va rigenerato)
+fonts/                   font self-hosted (Google Fonts, licenza OFL), solo subset latin
+favicon.ico, icon-192.png, apple-touch-icon.png   monogramma V&F
 ```
 
-Tutti i percorsi sono relativi. Font, mappe, Booking, Google Calendar, Google
-Photos, meteo (Open-Meteo) e il generatore di QR sono servizi remoti.
+Tutti i percorsi sono relativi. Mappe, Booking, Google Calendar, Google Photos
+e meteo (Open-Meteo) sono servizi remoti.
+
+**Privacy:** la pagina ha `<meta name="robots" content="noindex, nofollow">`, quindi
+non compare nei motori di ricerca, ma resta aperta a chiunque abbia il link.
+Niente `robots.txt` con Disallow: impedirebbe ai motori di leggere il noindex.
+
+**Dopo il matrimonio:** dal 23 maggio 2027 RSVP e scommesse si chiudono da soli
+(`AFTER_WEDDING` in `script.js`) e il countdown diventa un ringraziamento.
 
 **Cache:** i file CSS/JS sono inclusi con `?v=N` in `index.html`. Ad ogni modifica
 di `style.css`, `main.js` o `script.js` va incrementato `N`, altrimenti i browser
