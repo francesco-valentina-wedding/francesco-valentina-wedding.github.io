@@ -427,7 +427,8 @@ body.menu-open .menu li { opacity: 1; transform: none; }
 .polaroid.p3 { --r: -1.2deg; }
 .polaroid.p4 { --r: 2.2deg; }
 .polaroid.p5 { --r: -2deg; }
-.polaroid.p6 { --r: 1.4deg; padding-bottom: 0; }
+.polaroid.p6 { --r: 1.4deg; }
+.polaroid:has(.polaroid-cap) { padding-bottom: 0; }
 .polaroid:hover { transform: rotate(0deg) scale(1.02); }
 
 /* A strip of washi tape holding each photo. */
@@ -1013,7 +1014,7 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
   }
   .polaroid { flex-basis: 190px; scroll-snap-align: start; }
   .polaroid:nth-child(even) { margin-top: 2rem; }
-  .polaroid-cap { font-size: 1.15rem; }
+  .polaroid-cap { font-size: 1.35rem; }
   /* wide screens crop a landscape photo into a strip: taller, framed higher
      so the sunset sky stays in */
   .hero-photo { height: clamp(460px, 80vh, 800px); }
