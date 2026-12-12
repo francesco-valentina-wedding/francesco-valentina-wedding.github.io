@@ -928,7 +928,9 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
   .stop-note { font-size: 1.25rem; }
 
   .photos { grid-template-columns: repeat(5, 1fr); gap: 0.9rem; max-width: 1000px; }
-  .ph-main { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  /* the two rows of small tiles set the height; the main photo fills it */
+  .ph-main { position: relative; grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .ph-main img { position: absolute; inset: 0; }
   .ph-tile, .ph-hole { border-radius: 18px; }
   .ph-hole svg { width: 34px; }
   .ph-hole span { font-size: 1.35rem; }
