@@ -1,7 +1,7 @@
 // Offset esplicito: senza timezone la data verrebbe interpretata nell'ora locale
 // del visitatore e il countdown sarebbe sfasato per chi si collega dall'estero.
 // 22 maggio 2027 cade in ora legale italiana (CEST, UTC+2).
-const WEDDING_DATE = new Date('2027-05-22T11:00:00+02:00');
+const WEDDING_DATE = new Date('2027-05-22T10:30:00+02:00');
 // From the day after, the page stops asking for answers: RSVP and poll close.
 const AFTER_WEDDING = new Date() >= new Date('2027-05-23T00:00:00+02:00');
 
