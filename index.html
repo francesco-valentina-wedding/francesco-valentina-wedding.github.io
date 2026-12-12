@@ -26,8 +26,8 @@
 <script>document.documentElement.className = 'js';</script>
 <!-- Fonts are self-hosted (fonts/fonts.css); the "&" glyph alone comes from Cormorant Garamond italic. -->
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=24">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="fonts/fonts.css?v=25">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 
@@ -94,34 +94,18 @@
       <h2>Pezzi di noi</h2>
     </header>
 
-    <div class="polaroids" tabindex="0" aria-label="Le nostre foto: scorrete di lato">
-      <figure class="polaroid p3">
-        <img src="foto/noi-abbraccio.jpg" alt="Selfie di Valentina e Francesco abbracciati in una piazza, in autunno" loading="lazy">
-        <figcaption class="polaroid-cap">complici</figcaption>
-      </figure>
-      <figure class="polaroid p2">
-        <img src="foto/noi-edimburgo.jpg" alt="Selfie di Valentina e Francesco a Edimburgo, tra le case colorate di Victoria Street" loading="lazy">
-        <figcaption class="polaroid-cap">curiosi</figcaption>
-      </figure>
-      <figure class="polaroid p1">
-        <img src="foto/noi-dune.jpg" alt="Valentina e Francesco abbracciati in cima a una duna, al tramonto" loading="lazy">
-        <figcaption class="polaroid-cap">liberi</figcaption>
-      </figure>
-      <figure class="polaroid p5">
-        <img src="foto/noi-matrimonio-amici.jpg" alt="Valentina e Francesco eleganti davanti a una chiesa addobbata di fiori bianchi" loading="lazy">
-        <figcaption class="polaroid-cap">pronti</figcaption>
-      </figure>
-      <a class="polaroid p6 polaroid-empty" href="#galleria">
-        <span class="polaroid-slot" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7"/><circle cx="12" cy="13.5" r="3.6"/></svg>
-        </span>
-        <span class="polaroid-cap">e voi?</span>
+    <!-- Mosaic: one big tile and two rows of three small ones. -->
+    <div class="photos">
+      <figure class="ph-tile ph-main"><img src="foto/noi-abbraccio.jpg" alt="Selfie di Valentina e Francesco abbracciati in una piazza, in autunno" loading="lazy"></figure>
+      <figure class="ph-tile"><img src="foto/noi-edimburgo.jpg" alt="Selfie di Valentina e Francesco a Edimburgo, tra le case colorate di Victoria Street" loading="lazy"></figure>
+      <figure class="ph-tile"><img src="foto/noi-dune.jpg" alt="Valentina e Francesco abbracciati in cima a una duna, al tramonto" loading="lazy"></figure>
+      <figure class="ph-tile"><img src="foto/noi-matrimonio-amici.jpg" alt="Valentina e Francesco eleganti davanti a una chiesa addobbata di fiori bianchi" loading="lazy"></figure>
+      <figure class="ph-tile"><img src="foto/noi-scogliere.jpg" alt="Selfie di Valentina e Francesco sulle scogliere bianche, con il mare alle spalle" loading="lazy"></figure>
+      <figure class="ph-tile"><img src="foto/noi-bacio.jpg" alt="Un bacio sulla guancia lungo una strada tra le rocce vulcaniche" loading="lazy"></figure>
+      <a class="ph-hole" href="#galleria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7"/><circle cx="12" cy="13.5" r="3.6"/></svg>
+        <span>manca quella con voi</span>
       </a>
-    </div>
-    <p class="swipe-hint hand" aria-hidden="true">scorrete &rarr;</p>
-    <div class="polaroids-nav">
-      <button type="button" data-dir="-1" aria-label="Foto precedenti"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" data-dir="1" aria-label="Foto successive"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
 
@@ -652,7 +636,7 @@
   <p class="footer-date">22 &middot; 05 &middot; 2027</p>
 </footer>
 
-<script src="script.js?v=24"></script>
-<script src="main.js?v=24"></script>
+<script src="script.js?v=25"></script>
+<script src="main.js?v=25"></script>
 </body>
 </html>

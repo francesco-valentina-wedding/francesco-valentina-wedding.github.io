@@ -1,5 +1,5 @@
 /* Wedding invite: Mediterranean palette (limestone white, Adriatic blue, olive,
-   lemon), polaroid photos, olive-sprig dividers.
+   lemon), photo tiles, olive-sprig dividers.
    Mobile-first: base rules are the phone layout, media queries widen it. */
 
 :root {
@@ -55,7 +55,7 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.12; }
 
 /* Even line lengths: no single word left alone on the last line. */
-h1, h2, h3, .lead, .hero-invite, .polaroid-cap { text-wrap: balance; }
+h1, h2, h3, .lead, .hero-invite { text-wrap: balance; }
 
 p { margin: 0 0 1rem; }
 
@@ -397,106 +397,29 @@ body.menu-open .menu li { opacity: 1; transform: none; }
 
 /* ---------- NOI DUE ---------- */
 
-/* A swipeable strip, in chronological order. Phones: it bleeds to the screen
-   edges. Wide screens: arrow buttons scroll it too. */
-.polaroids {
-  display: flex;
-  gap: 1.2rem;
-  margin: 0 -1.25rem;
-  padding: 0.8rem 1.25rem 1.6rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  max-width: none;
-}
-.polaroids::-webkit-scrollbar { display: none; }
-
-.polaroid {
-  --r: -2.5deg;
-  position: relative;
-  flex: 0 0 62%;
-  margin: 0;
-  padding: 10px 10px 38px;
-  background: #fff;
-  box-shadow: 0 16px 30px -18px rgba(29, 42, 49, 0.45), 0 1px 3px rgba(29, 42, 49, 0.08);
-  transform: rotate(var(--r));
-  scroll-snap-align: center;
-  transition: transform 0.35s ease;
-}
-.polaroid.p2 { --r: 1.8deg; }
-.polaroid.p3 { --r: -1.2deg; }
-.polaroid.p4 { --r: 2.2deg; }
-.polaroid.p5 { --r: -2deg; }
-.polaroid.p6 { --r: 1.4deg; }
-.polaroid:has(.polaroid-cap) { padding-bottom: 0; }
-.polaroid:hover { transform: rotate(0deg) scale(1.02); }
-
-/* A strip of washi tape holding each photo. */
-.polaroid::before {
-  content: '';
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 84px;
-  height: 24px;
-  background: rgba(226, 209, 178, 0.75);
-  transform: translateX(-50%) rotate(-3deg);
-}
-.polaroid.p2::before { background: rgba(157, 176, 106, 0.45); transform: translateX(-50%) rotate(4deg); }
-.polaroid.p3::before { background: rgba(226, 168, 156, 0.5); }
-.polaroid.p4::before { background: rgba(170, 196, 204, 0.55); transform: translateX(-50%) rotate(-2deg); }
-.polaroid.p5::before { background: rgba(157, 176, 106, 0.45); transform: translateX(-50%) rotate(-4deg); }
-.polaroid.p6::before { background: rgba(226, 209, 178, 0.75); transform: translateX(-50%) rotate(2deg); }
-
-.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.polaroid.p1 img { object-position: 50% 58%; }
-.polaroid.p2 img { object-position: 50% 78%; }
-.polaroid.p5 img { object-position: 50% 42%; }
-
-.polaroid-cap {
-  display: block;
-  padding: 0.7rem 0.3rem 1rem;
-  font-family: var(--hand);
-  font-size: 1.4rem;
-  line-height: 1.15;
-  text-align: center;
-}
-
-.polaroid-empty { color: var(--ink); text-decoration: none; }
-.polaroid-slot {
+/* Mosaic: the main photo, then two rows of three small tiles. Tiles keep the
+   photos' 4:5 shape, so nothing important is cropped. Phones: main photo on
+   top; wide screens: main photo on the left, spanning both rows. */
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; max-width: 460px; margin: 0 auto; }
+.ph-tile, .ph-hole { margin: 0; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 5; }
+.ph-main { grid-column: 1 / -1; aspect-ratio: 1; border-radius: 18px; }
+.ph-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.ph-tile:hover img { transform: scale(1.04); }
+.ph-hole {
   display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
-  border: 2px dashed #cfd8da;
+  place-content: center;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem;
+  border: 2px dashed #b9cfd5;
   background: var(--sky);
-  color: var(--sea-2);
-}
-.polaroid-slot svg { width: 30%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
-.polaroid-empty:hover .polaroid-slot { background: #d9e9ed; }
-
-.swipe-hint { margin: -0.4rem 0 0; text-align: center; font-size: 1.4rem; color: var(--muted); }
-
-.polaroids-nav { display: none; justify-content: center; gap: 0.8rem; margin-top: 0.4rem; }
-.polaroids-nav button {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1.5px solid var(--line);
-  border-radius: 50%;
-  background: #fff;
   color: var(--sea);
-  cursor: pointer;
-  transition: border-color 0.2s, opacity 0.2s;
+  text-align: center;
+  text-decoration: none;
 }
-.polaroids-nav button:hover { border-color: var(--sea-2); }
-.polaroids-nav button:disabled { opacity: 0.35; cursor: default; }
-.polaroids-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* Mouse users can't swipe: show the arrows instead of the hint. */
-@media (hover: hover) and (pointer: fine) {
-  .js .polaroids-nav { display: flex; }
-  .js .swipe-hint { display: none; }
-}
+.ph-hole svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.ph-hole span { font-family: var(--hand); font-size: 1.05rem; line-height: 1.05; }
+.ph-hole:hover { background: #d9e9ed; }
 
 .poll { max-width: 780px; }
 
@@ -979,7 +902,6 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
 
 @media (min-width: 560px) {
   .field-row { grid-template-columns: 1fr 1fr; }
-  .polaroid { flex-basis: 40%; }
 }
 
 @media (min-width: 760px) {
@@ -1005,17 +927,11 @@ form .pill { width: 100%; margin-top: 0.4rem; min-height: 54px; font-size: 1rem;
   .stop-name { font-size: 1.15rem; }
   .stop-note { font-size: 1.25rem; }
 
-  .polaroids {
-    gap: 1.8rem;
-    margin: 0 auto;
-    padding: 1.2rem 0.6rem 1.8rem;
-    max-width: 1120px;
-    justify-content: safe center;
-    scroll-padding-inline: 0.6rem;
-  }
-  .polaroid { flex-basis: 190px; scroll-snap-align: start; }
-  .polaroid:nth-child(even) { margin-top: 2rem; }
-  .polaroid-cap { font-size: 1.35rem; }
+  .photos { grid-template-columns: repeat(5, 1fr); gap: 0.9rem; max-width: 1000px; }
+  .ph-main { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .ph-tile, .ph-hole { border-radius: 18px; }
+  .ph-hole svg { width: 34px; }
+  .ph-hole span { font-size: 1.35rem; }
   /* wide screens crop a landscape photo into a strip: taller, framed higher
      so the sunset sky stays in */
   .hero-photo { height: clamp(460px, 80vh, 800px); }
